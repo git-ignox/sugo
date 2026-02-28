@@ -1,0 +1,49 @@
+name: sugo_math
+description: "A new Flutter project."
+# Prevents publishing to pub.dev by default.
+publish_to: 'none' 
+
+version: 1.0.0+1
+
+environment:
+  # 🟢 CORRECCIÓN: Usar una versión de SDK estable y compatible con Dart 3
+  sdk: '>=3.0.0 <4.0.0' 
+  
+dependencies:
+  flutter:
+    sdk: flutter
+  # 🟢 ACTUALIZACIÓN: Mantener dependencias de íconos actualizadas
+  cupertino_icons: ^1.0.8
+  # Profile and Authentication dependencies
+  shared_preferences: ^2.2.2
+  crypto: ^3.0.3 
+  
+  # Audio
+  audioplayers: ^6.0.0 
+  flame: ^1.30.1 
+  google_generative_ai: ^0.4.7  # Downgraded to resolve version solving failure
+  intl: ^0.19.0 
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # 🟢 ACTUALIZACIÓN: Mantener los lints actualizados
+  flutter_lints: ^3.0.0 
+
+flutter:
+  uses-material-design: true
+
+  # 🟢 CORRECCIÓN: Indentación de assets es correcta
+  assets:
+    - lib/imagenes/BTC.png
+    - lib/imagenes/BTPA.png
+    - lib/imagenes/BTPI.png
+    - lib/imagenes/BTTO.png
+    - lib/imagenes/kris_my_man.png
+    - lib/imagenes/lisa_my_girl.png
+    - lib/imagenes/noah_my_guy.png
+    - lib/imagenes/larry_my_god.png
+    - lib/imagenes/garry_my_dude.png
+    - lib/imagenes/neo_my_bro.png
+    - lib/imagenes/cuerpo_robot.png
+    - lib/sonidos/
