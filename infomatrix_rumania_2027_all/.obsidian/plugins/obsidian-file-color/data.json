@@ -1,0 +1,49 @@
+{
+  "cascadeColors": false,
+  "colorBackground": false,
+  "palette": [
+    {
+      "id": "HtSXOqpxvjp1mTRs6w0nf",
+      "name": "rojo",
+      "value": "#fb312b"
+    },
+    {
+      "id": "Hs2gUWIwm0_PhTdsgaW9D",
+      "name": "verde",
+      "value": "#4ba027"
+    },
+    {
+      "id": "v6TsWNaGF69dKiD83RhdL",
+      "name": "celeste",
+      "value": "#0097b2"
+    },
+    {
+      "id": "51i6h7TabBvo6TrwA4VVS",
+      "name": "naranja chill",
+      "value": "#c09068"
+    },
+    {
+      "id": "yOi8j-SfNJFv79c-477uH",
+      "name": "amarillito",
+      "value": "#e5be01"
+    }
+  ],
+  "fileColors": [
+    {
+      "path": "to do",
+      "color": "HtSXOqpxvjp1mTRs6w0nf"
+    },
+    {
+      "path": "Daily progress",
+      "color": "Hs2gUWIwm0_PhTdsgaW9D"
+    },
+    {
+      "path": "to do/extra things.md",
+      "color": "Hs2gUWIwm0_PhTdsgaW9D"
+    },
+    {
+      "path": "to do/better structure.md",
+      "color": "Hs2gUWIwm0_PhTdsgaW9D"
+    }
+  ]
+}

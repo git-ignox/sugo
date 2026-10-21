@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "leaderboards": {
+      "$aulaId": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      }
+    },
+    "$other": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}

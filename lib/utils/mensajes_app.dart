@@ -59,7 +59,8 @@ class MensajesApp {
   static String exitoAleatorio() => exitos[_aleatorio.nextInt(exitos.length)];
   static String errorAleatorio() => errores[_aleatorio.nextInt(errores.length)];
   static String animoAleatorio() => animo[_aleatorio.nextInt(animo.length)];
-  static String bienvenidaAleatoria() => bienvenida[_aleatorio.nextInt(bienvenida.length)];
-  static String completadoAleatorio() => completado[_aleatorio.nextInt(completado.length)];
+  static String bienvenidaAleatoria() =>
+      bienvenida[_aleatorio.nextInt(bienvenida.length)];
+  static String completadoAleatorio() =>
+      completado[_aleatorio.nextInt(completado.length)];
 }
-

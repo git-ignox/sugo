@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../tema_app.dart';
+import '../core/tema_app.dart';
 
 // LIBRERÍA DE COMPONENTES UI MODERNOS
 
@@ -155,15 +155,18 @@ class _EstadoBoton3D extends State<Boton3D> {
 
   @override
   Widget build(BuildContext context) {
-    final colorSombra = widget.colorSombra ?? 
-        widget.colorFondo.withValues(alpha: 0.6);
+    final colorSombra =
+        widget.colorSombra ?? widget.colorFondo.withValues(alpha: 0.6);
 
     return GestureDetector(
-      onTapDown: widget.habilitado ? (_) => setState(() => _presionado = true) : null,
-      onTapUp: widget.habilitado ? (_) {
-        setState(() => _presionado = false);
-        widget.alPresionar?.call();
-      } : null,
+      onTapDown:
+          widget.habilitado ? (_) => setState(() => _presionado = true) : null,
+      onTapUp: widget.habilitado
+          ? (_) {
+              setState(() => _presionado = false);
+              widget.alPresionar?.call();
+            }
+          : null,
       onTapCancel: () => setState(() => _presionado = false),
       child: AnimatedContainer(
         duration: TokensDiseno.animRapida,
@@ -208,4 +211,3 @@ class _EstadoBoton3D extends State<Boton3D> {
     );
   }
 }
-

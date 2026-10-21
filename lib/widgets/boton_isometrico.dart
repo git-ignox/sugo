@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import '../tema_app.dart';
+import '../core/tema_app.dart';
 
 // WIDGET: BOTÓN 3D CON EFECTO ISOMÉTRICO
 enum EstadoBoton {
-  bloqueado,  // "Ya llegaremos 😊"
-  actual,     // "Este es tu camino"
-  completado, // "Orgullo, no obligación"
+  bloqueado, // "Ya llegaremos 😊"
+  actual, // "Este es tu camino"
+  completado,
+  evento, // "Orgullo, no obligación"
 }
 
 class BotonIsometrico extends StatefulWidget {
@@ -40,13 +40,13 @@ class _EstadoBotonIsometrico extends State<BotonIsometrico>
   @override
   void initState() {
     super.initState();
-    
+
     // Animación de pulso para el nodo actual
     _controladorPulso = AnimationController(
       duration: const Duration(milliseconds: 2000),
       vsync: this,
     );
-    
+
     _animacionPulso = Tween<double>(begin: 1.0, end: 1.05).animate(
       CurvedAnimation(parent: _controladorPulso, curve: Curves.easeInOut),
     );
@@ -68,10 +68,12 @@ class _EstadoBotonIsometrico extends State<BotonIsometrico>
       case EstadoBoton.bloqueado:
         return ColoresApp.bloqueado;
       case EstadoBoton.actual:
-        return widget.esPuntoControl 
-            ? ColoresApp.amarilloAtencion 
+        return widget.esPuntoControl
+            ? ColoresApp.amarilloAtencion
             : ColoresApp.azulPrimario;
       case EstadoBoton.completado:
+        return ColoresApp.verdeExito;
+      case EstadoBoton.evento:
         return ColoresApp.verdeExito;
     }
   }
@@ -82,11 +84,11 @@ class _EstadoBotonIsometrico extends State<BotonIsometrico>
 
   IconData _obtenerIcono() {
     if (widget.esPuntoControl) {
-      return widget.estado == EstadoBoton.completado 
-          ? Icons.workspace_premium 
+      return widget.estado == EstadoBoton.completado
+          ? Icons.workspace_premium
           : Icons.verified;
     }
-    
+
     switch (widget.estado) {
       case EstadoBoton.bloqueado:
         return Icons.lock;
@@ -94,9 +96,10 @@ class _EstadoBotonIsometrico extends State<BotonIsometrico>
         return Icons.play_arrow;
       case EstadoBoton.completado:
         return Icons.check;
+      case EstadoBoton.evento:
+        return Icons.star;
     }
   }
-
 
 // INTERFAZ DE USUARIO
   @override
@@ -106,7 +109,7 @@ class _EstadoBotonIsometrico extends State<BotonIsometrico>
         : (_presionado ? 0.95 : 1.0);
 
     return GestureDetector(
-      onTapDown: widget.estado != EstadoBoton.bloqueado 
+      onTapDown: widget.estado != EstadoBoton.bloqueado
           ? (_) => setState(() => _presionado = true)
           : null,
       onTapUp: widget.estado != EstadoBoton.bloqueado
@@ -136,11 +139,12 @@ class _EstadoBotonIsometrico extends State<BotonIsometrico>
                       height: widget.tamano - 8,
                       decoration: BoxDecoration(
                         color: _obtenerColorSombra(),
-                        borderRadius: BorderRadius.circular(TokensDiseno.radioL),
+                        borderRadius:
+                            BorderRadius.circular(TokensDiseno.radioL),
                       ),
                     ),
                   ),
-                  
+
                   // Cara principal
                   Container(
                     width: widget.tamano - 8,
@@ -175,7 +179,7 @@ class _EstadoBotonIsometrico extends State<BotonIsometrico>
                             ),
                           ),
                         ),
-                        
+
                         // Icono
                         Center(
                           child: Icon(
@@ -184,7 +188,7 @@ class _EstadoBotonIsometrico extends State<BotonIsometrico>
                             size: widget.tamano * 0.4,
                           ),
                         ),
-                        
+
                         // Insignia de número
                         if (!widget.esPuntoControl)
                           Positioned(
@@ -197,7 +201,8 @@ class _EstadoBotonIsometrico extends State<BotonIsometrico>
                               ),
                               decoration: BoxDecoration(
                                 color: Colors.black.withValues(alpha: 0.3),
-                                borderRadius: BorderRadius.circular(TokensDiseno.radioPildora),
+                                borderRadius: BorderRadius.circular(
+                                    TokensDiseno.radioPildora),
                               ),
                               child: Text(
                                 '${widget.numero}',
@@ -221,4 +226,3 @@ class _EstadoBotonIsometrico extends State<BotonIsometrico>
     );
   }
 }
-

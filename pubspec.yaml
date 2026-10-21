@@ -23,6 +23,13 @@ dependencies:
   flame: ^1.30.1 
   google_generative_ai: ^0.4.7  # Downgraded to resolve version solving failure
   intl: ^0.19.0 
+  fl_chart: ^1.2.0
+  firebase_core: ^4.6.0
+  firebase_auth: ^6.3.0
+  cloud_firestore: ^6.2.0
+  firebase_database: ^12.2.0
+  firebase_app_check: ^0.4.2
+  google_sign_in: ^6.2.1
 
 dev_dependencies:
   flutter_test:
@@ -47,3 +54,4 @@ flutter:
     - lib/imagenes/neo_my_bro.png
     - lib/imagenes/cuerpo_robot.png
     - lib/sonidos/
+    - assets/data/

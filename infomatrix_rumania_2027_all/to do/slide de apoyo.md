@@ -1,0 +1,1 @@
+añadir un slide a la derecha en donde los estudiantes puedan hacer calculos aparte

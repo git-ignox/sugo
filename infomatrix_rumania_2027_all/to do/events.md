@@ -1,0 +1,1 @@
+eventos, quiero que esto se siente como ua clase de ecosistema, el profesor podrá manejar eventos obligatorios o opcionales, con preguntas y actividades por tiempo limitado

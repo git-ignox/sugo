@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ──────────────────────────────────────────────────────────
+    // FUNCIÓN HELPER: ¿El usuario está autenticado?
+    // ──────────────────────────────────────────────────────────
+    function estaAutenticado() {
+      return request.auth != null;
+    }
+
+    // ──────────────────────────────────────────────────────────
+    // FUNCIÓN HELPER: ¿El recurso pertenece al usuario actual?
+    // ──────────────────────────────────────────────────────────
+    function esMiUid(uid) {
+      return request.auth.uid == uid;
+    }
+
+    // ──────────────────────────────────────────────────────────
+    // /usuarios/{uid}
+    // Cualquier usuario autenticado puede leer datos para ranking y aula.
+    // Solo el dueño del perfil puede modificar su información.
+    // ──────────────────────────────────────────────────────────
+    match /usuarios/{uid} {
+      allow read: if estaAutenticado();
+      allow write: if estaAutenticado() && esMiUid(uid);
+
+      // /usuarios/{uid}/debilidades/{idOperacion}
+      // Lectura autenticada para análisis de errores pedagógicos del aula.
+      match /debilidades/{idOperacion} {
+        allow read: if estaAutenticado();
+        allow write: if estaAutenticado() && esMiUid(uid);
+      }
+    }
+
+    // ──────────────────────────────────────────────────────────
+    match /aulas/{aulaId} {
+      // Cualquier usuario autenticado puede leer aulas 
+      allow read: if estaAutenticado();
+      // Cualquier usuario autenticado puede crear, unirse y modificar aulas
+      allow write: if estaAutenticado();
+      
+      match /{document=**} {
+        allow read, write: if estaAutenticado();
+      }
+    }
+
+    // ──────────────────────────────────────────────────────────
+    // /mensajes_aula/{mensajeId}
+    // ──────────────────────────────────────────────────────────
+    match /mensajes_aula/{mensajeId} {
+      allow read, write: if estaAutenticado();
+    }
+
+    // ──────────────────────────────────────────────────────────
+    // Bloquear todo lo demás por defecto
+    // ──────────────────────────────────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

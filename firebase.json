@@ -1,0 +1,26 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "sugo-math",
+          "appId": "1:324069382225:android:27c66cfd93b3e01e738070",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "sugo-math",
+          "configurations": {
+            "android": "1:324069382225:android:27c66cfd93b3e01e738070",
+            "ios": "1:324069382225:ios:70daee56a73e0f95738070",
+            "web": "1:324069382225:web:ed352cf9a8d63119738070"
+          }
+        }
+      }
+    }
+  }
+}
